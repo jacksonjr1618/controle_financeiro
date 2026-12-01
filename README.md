@@ -41,19 +41,4 @@ Para testar com dados prontos: copie `lancamentos_exemplo.csv` para
 | Regras | Valor maior que zero; data válida; tipo e categoria de listas fixas |
 | Armazenamento | Lista de dicionários na memória; CSV e JSON no disco |
 
-## Onde cada conteúdo da disciplina aparece
 
-| Conteúdo | Onde |
-|---|---|
-| Laços, decisões, contadores e acumuladores | `resumo_por_categoria`, `estatisticas_despesas` |
-| Registros e lista de registros | lista de dicionários `lancamentos`, `criar_lancamento` |
-| Pesquisa sequencial e binária | `busca_sequencial` e `busca_binaria` (`busca_ordenacao.py`) |
-| Ordenação à mão (sem `sorted()`) | `ordenar_insercao` (`busca_ordenacao.py`) |
-| Matriz | `matriz_categoria_mes` |
-| Recursão | `soma_recursiva` |
-| CSV e JSON | `salvar_csv`, `carregar_csv`, `salvar_config`, `carregar_config` |
-| Média, maior e menor | `estatisticas_despesas` |
-| Strings | `strip()`, `replace()`, `split()`, `zfill()`, `normalizar_data`, `formatar_moeda` |
-| Funções com parâmetros e retorno | o programa inteiro |
-| Pilha com função real | lista `historico` com `append()` e `pop()` em `tela_desfazer` (desfazer último lançamento) |
-| Validação de entradas | `ler_valor`, `ler_data`, `ler_mes`, `ler_escolha` |
