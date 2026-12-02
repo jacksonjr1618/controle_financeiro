@@ -1,18 +1,12 @@
-"""Algoritmos feitos à mão: ordenação por inserção, busca sequencial e busca binária."""
-
+"""Algoritmos: ordenação por inserção, busca sequencial e busca binária."""
 
 def fora_de_ordem(a, b, decrescente):
-    """Diz se 'a' deveria vir depois de 'b'."""
     if decrescente:
         return a < b
     return a > b
 
 
 def ordenar_insercao(registros, chave, decrescente=False):
-    """
-    Ordenação por INSERÇÃO. Devolve uma cópia ordenada.
-    'chave' é uma função que diz por qual campo comparar cada item.
-    """
     lista = registros[:]
     for i in range(1, len(lista)):
         atual = lista[i]
@@ -25,7 +19,6 @@ def ordenar_insercao(registros, chave, decrescente=False):
 
 
 def busca_sequencial(lista, valor):
-    """Percorre item a item. Devolve (posição ou -1, comparações)."""
     comparacoes = 0
     for i in range(len(lista)):
         comparacoes += 1
@@ -35,11 +28,6 @@ def busca_sequencial(lista, valor):
 
 
 def busca_binaria(ordenada, chave, alvo):
-    """
-    Busca BINÁRIA do PRIMEIRO item cuja chave é igual ao alvo.
-    A lista precisa estar ordenada pela mesma chave.
-    Devolve (posição ou -1, comparações).
-    """
     inicio = 0
     fim = len(ordenada) - 1
     achado = -1
