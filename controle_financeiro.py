@@ -47,7 +47,7 @@ def data_valida(iso):
 
 def normalizar_data(texto):
     """
-    Aceita dd/mm/aaaa ou ddmmaaaa e devolve AAAA-MM-DD (ou None se inválida).
+    Aceita dd/mm/aaaa ou ddmmaaaa e devolve AAAA-MM-DD.
     Esse formato AAAA-MM-DD é o usado dentro do programa e no arquivo.
     """
     texto = texto.strip()
@@ -89,7 +89,6 @@ def formatar_mes(iso_mes):
 
 
 def ler_valor(mensagem):
-    """Lê um número maior que zero (aceita vírgula ou ponto)."""
     while True:
         texto = input(mensagem).strip().replace(",", ".")
         try:
@@ -112,7 +111,6 @@ def ler_data(mensagem):
 
 
 def ler_mes(mensagem):
-    """Lê um mês e devolve AAAA-MM."""
     while True:
         iso = normalizar_mes(input(mensagem))
         if iso is not None:
@@ -121,7 +119,6 @@ def ler_mes(mensagem):
 
 
 def ler_escolha(titulo, opcoes):
-    """Mostra as opções numeradas e devolve o NOME da opção escolhida."""
     print(titulo)
     for i in range(len(opcoes)):
         print(f"  {i + 1}) {opcoes[i]}")
@@ -146,7 +143,6 @@ def soma_recursiva(valores, inicio, fim):
 
 
 def novo_id(lancamentos):
-    """Maior id existente + 1."""
     maior = 0
     for lanc in lancamentos:
         if lanc["id"] > maior:
@@ -155,13 +151,11 @@ def novo_id(lancamentos):
 
 
 def criar_lancamento(lancamentos, data, tipo, categoria, valor):
-    """Monta um registro (dicionário) com id novo e único."""
     return {"id": novo_id(lancamentos), "data": data, "tipo": tipo,
             "categoria": categoria, "valor": valor}
 
 
 def filtrar_periodo(lancamentos, inicio, fim):
-    """Lançamentos com data entre 'inicio' e 'fim' (inclusive)."""
     selecionados = []
     for lanc in lancamentos:
         if inicio <= lanc["data"] <= fim:
@@ -178,7 +172,6 @@ def valores_por_tipo(lancamentos, tipo):
 
 
 def calcular_totais(lancamentos):
-    """Devolve (total de rendas, total de despesas, saldo)."""
     rendas = valores_por_tipo(lancamentos, "renda")
     despesas = valores_por_tipo(lancamentos, "despesa")
     total_rendas = soma_recursiva(rendas, 0, len(rendas))
@@ -283,7 +276,6 @@ def salvar_csv(lancamentos):
 
 
 def carregar_csv():
-    """Lê os lançamentos do CSV. Linhas com problema são ignoradas."""
     lancamentos = []
     if not os.path.exists(ARQUIVO_CSV):
         return lancamentos
@@ -346,7 +338,6 @@ def mostrar_lancamentos(lista):
 
 
 def pedir_renda_inicial(lancamentos):
-    """Primeiro uso (sem dados): pergunta a renda mensal e já a registra."""
     print("\nVamos começar!")
     valor = ler_valor("Qual é a sua renda mensal (R$)? ")
     hoje = datetime.now().strftime("%Y-%m-%d")
